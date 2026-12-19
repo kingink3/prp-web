@@ -204,3 +204,34 @@ Console «Сегодня» → «Список дел».
 Optional `spent` follows the same rules as on `today.json` items.
 Agents doing `checkin` / `weekly-review` mention open blockers. Done items are pruned after 7 days by `labctl apply`. Agents may add items here when the owner
 says «добавь в список …».
+
+## content.json (repo root)
+Content pipeline tracker, shown on the «Контент» tab (`#content`). Agents append drafts; the web client changes
+statuses. Missing file → empty state (the client never creates it).
+```json
+{"channels": [{"id": "linkedin", "title": "LinkedIn", "platform": "linkedin|x|instagram|tiktok|…",
+               "status": "active|planned|paused", "handle": "", "url": "", "lang": "en",
+               "targets": {"comment": 15, "like": 10}}],
+ "people":   [{"id": "pp-<slug>", "channel": "linkedin", "name": "…", "group": "Voice|Peer|Practitioner|Policy|Brokerage",
+               "role": "", "topics": "", "url": "", "replied": false, "invite_sent": "YYYY-MM-DD|null", "accepted": "YYYY-MM-DD|null"}],
+ "items":    [{"id": "ci-<unix ts>[-n]", "channel": "linkedin", "kind": "post|article|card|comment|reply|like",
+               "status": "idea|draft|posted|skipped", "date": "YYYY-MM-DD", "title": "…", "summary": "…",
+               "variants": ["A", "B"], "text": "", "target": {"person": "pp-…", "url": "…", "author": "@handle"},
+               "facts": [{"claim": "…", "url": "…"}], "asset": "", "posted_url": "", "note": "", "source": "agent",
+               "created": "YYYY-MM-DDTHH:MM", "updated": "YYYY-MM-DDTHH:MM"}],
+ "requests": [{"id": "cr-<unix ts>", "command": "comments|post|summary", "channel": "linkedin|null", "topic": "",
+               "status": "pending|done", "created": "…", "done_at": null}],
+ "summary":  {"date": "YYYY-MM-DD", "text": "…"}}
+```
+Client actions (one commit each, pure functions in `js/content-data.js`):
+- «✓ Опубликовал» on a variant → `text` = that variant (or the edited text), `status: posted`, optional `posted_url` (http/https only);
+- «♡ Только лайк» (LinkedIn comments) → `kind: like`, `status: posted`, draft moved to `note`;
+- «✎ Правка» → `text` (also allowed on posted items); «✕ Пропустить» → `status: skipped`;
+- only `idea`/`draft` items change status; a closed item is left as is and the tab reports it as changed elsewhere;
+- «Приглашение отправлено» / «Принял» → today's date in `invite_sent` / `accepted` (accepting also sets a missing invite date);
+- agent buttons fire the instant request `content: comments <channel>`, `content: post <channel> [topic]` or
+  `content: summary`; without a configured routine they append a `requests` entry (duplicates of a pending request are skipped).
+Week progress counts `posted` items whose `date` is in the current ISO week (Monday to Sunday) against `targets`.
+A person's interactions = posted items with `target.person` = the person's id; «Пора звать» at ≥ 5 without `invite_sent`,
+«Близко» at 3-4. Length badges: words for LinkedIn, X weighted characters for X (URLs and auto-linked domain or file
+tokens count 23, CJK characters count 2).

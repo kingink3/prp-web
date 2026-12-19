@@ -23,7 +23,8 @@ export function normalizeRequest(input) {
   const t = String(input ?? '').trim();  // keep line breaks inside a task description
   if (/^((ещё|еще)\s+)?урок$|^extra_lesson$|^lesson$/i.test(t)) return 'extra_lesson';
   const forms = [['(?:идеи|идея|ideas?)', 'ideas: '], ['(?:критик|critic)', 'critic: '], ['(?:тест|test)', 'test: '],
-    ['(?:codex-review|ревью)', 'codex-review: '], ['(?:кодекс|codex)(?!-)', 'кодекс: '], ['(?:ок|ok)', 'ок: ']];
+    ['(?:codex-review|ревью)', 'codex-review: '], ['(?:кодекс|codex)(?!-)', 'кодекс: '], ['(?:ок|ok)', 'ок: '],
+    ['(?:контент|content)', 'content: ']];
   for (const [word, form] of forms) {
     const m = new RegExp('^' + word + '\\s*(?:[:\\-–—]\\s*|\\s+)(.+)$', 'isu').exec(t);
     if (m) return form + m[1].trim();
@@ -31,11 +32,30 @@ export function normalizeRequest(input) {
   return t;
 }
 
+// content: summary | content: comments <channel> | content: post <channel> [topic]
+const CONTENT_FORMS = {
+  summary: /^summary$/,
+  comments: /^comments ([a-z0-9]+(?:-[a-z0-9]+)*)$/,
+  post: /^post ([a-z0-9]+(?:-[a-z0-9]+)*)(?: ([^\r\n]{1,200}))?$/u,
+};
+
+function contentPayload(value) {
+  const text = value.trim().replace(/[ \t]+/g, ' ');
+  const command = text.split(' ')[0];
+  return CONTENT_FORMS[command]?.test(text) ? 'content: ' + text : null;
+}
+
+export function contentRequest({ command, channel, topic = '' }) {
+  const parts = [command, channel, topic.trim()].filter(Boolean);
+  return routinePayload('content: ' + parts.join(' '));
+}
+
 export function routinePayload(input) {
   const text = normalizeRequest(input);
   if (text === 'extra_lesson') return text;
-  const [, command, value] = /^(ideas|critic|test|кодекс|codex-review|ок):\s*([\s\S]+)$/.exec(text) ?? [];
+  const [, command, value] = /^(ideas|critic|test|кодекс|codex-review|ок|content):\s*([\s\S]+)$/.exec(text) ?? [];
   if (command === 'ideas' || command === 'кодекс') return text;
+  if (command === 'content') return contentPayload(value);
   if ((command === 'critic' || command === 'test') && /^idea-\d{8}-[\p{L}\p{N}_-]+$/u.test(value)) return text;
   if (command === 'codex-review' || command === 'ок') {
     const [repo, pr, extra] = value.split('#');

@@ -8,6 +8,7 @@ import { createObjectDrawer } from './object-drawer.js';
 import { isObjectPath } from './objects.js';
 import { createCalendarView } from './calendar-view.js';
 import { createMoreView } from './more-view.js';
+import { createContentView } from './content-view.js';
 import { createCheckInView } from './check-in-view.js';
 import { isEvening } from './check-in-data.js';
 import { isRoutineUrl } from './routine.js';
@@ -110,6 +111,8 @@ const moreView = createMoreView(morePanel, {
   getRoutine: () => routine.token === savedToken ? {} : routine,
   onResponse: updateExpiration,
 });
+const contentPanel = byId('content-panel');
+const contentView = createContentView(contentPanel, { fixture: fixtureMode, routine: moreView, onResponse: updateExpiration });
 const checkInPanel = byId('checkin-panel');
 const checkInView = createCheckInView(checkInPanel, { fixture: fixtureMode, routine: moreView, onResponse: updateExpiration });
 const checkInTab = tabs.find(tab => tab.dataset.tab === 'morning');
@@ -231,6 +234,9 @@ function showRoute() {
     calendarPanel.hidden = route !== 'calendar';
     if (calendarPanel.hidden) calendarView.hide();
     else calendarView.show(client, lab);
+    contentPanel.hidden = route !== 'content';
+    if (contentPanel.hidden) contentView.hide();
+    else contentView.show(client);
     morePanel.hidden = route !== 'more';
     if (morePanel.hidden) moreView.hide();
     else {

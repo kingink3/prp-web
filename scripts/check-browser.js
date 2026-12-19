@@ -578,6 +578,41 @@ try {
   assert.equal(await evaluate("document.querySelector('.idea-plan').textContent"), 'в плане ✓');
   assert.equal(await evaluate('window.lastGitHubRequest'), undefined);
 
+  // Content tab on fixtures: sections, actions, no overflow, screenshots at phone and desktop widths.
+  const contentReady = "document.querySelector('#content-panel:not([hidden]) .content-item')";
+  for (const [width, height] of [[390, 844], [1280, 900]]) {
+    await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width === 390 });
+    await send('Page.navigate', { url: url + '?fixtures=1#content' });
+    await waitFor(() => evaluate(contentReady));
+    assert.equal(await evaluate('document.title'), 'Контент · PRP');
+    assert.equal(await evaluate('document.documentElement.scrollWidth === document.documentElement.clientWidth'), true,
+      width + ' px content tab has no horizontal overflow');
+    assert.equal(await evaluate(tabInView), true);
+    const text = await evaluate("document.querySelector('#content-panel').textContent");
+    for (const part of ['Ждут решения (3)', 'Неделя', 'комментарии 3/15', 'Пора звать (1)', 'Alex Sample',
+      'Близко (1)', 'Темы на выбор (1)', 'Готово (', 'Сводка', 'Разбор агента · 2030-01-14', 'Запросов агентам в очереди: 1']) {
+      assert.ok(text.includes(part), 'content tab shows ' + part);
+    }
+    assert.equal(await evaluate("[...document.querySelectorAll('.content-filter button')].length"), 4);
+    assert.ok(await evaluate("document.querySelector('.content-filter .content-planned').textContent.includes('в планах')"));
+    await evaluate('document.activeElement.blur(); window.scrollTo(0, 0)');
+    await capture('content-' + width, width, height);
+  }
+  await click('.content-filter button:nth-child(3)');
+  await waitFor(() => evaluate("document.querySelector('#content-panel').textContent.includes('Ждут решения (1)')"));
+  await click('[data-content-id="ci-1894500001"] .content-variant:nth-child(2) button.primary');
+  await waitFor(() => evaluate("document.querySelector('#content-panel .notice')?.textContent === 'Отмечено как опубликованное.'"));
+  assert.equal(await visible('[data-content-id="ci-1894500001"].content-item'), false);
+  assert.ok(await evaluate("document.querySelector('#content-panel').textContent.includes('комментарии 4/15')"));
+  await click('.content-people-all summary');
+  await click('.content-section .content-person .actions button');
+  await waitFor(() => evaluate("document.querySelector('#content-panel .notice')?.textContent === 'Приглашение отмечено.'"));
+  assert.ok(await evaluate("document.querySelector('#content-panel').textContent.includes('приглашён 2030-01-15')"));
+  await click('.content-agents .actions button');
+  await waitFor(() => evaluate("['Запрос записан в очередь агентов.', 'Такой запрос уже ждёт в очереди.'].includes(document.querySelector('#content-panel > .notice')?.textContent)"));
+  assert.equal(await evaluate('window.lastGitHubRequest'), undefined);
+  assert.deepEqual(errors, []);
+
   // Mock real API writes to verify optimistic rendering and rollback without a token or network.
   const files = {};
   for (const file of ['today.json', 'todo.json', 'reminders.json', 'objects.json']) {
@@ -950,7 +985,7 @@ try {
     await writeFile(join(screenshots, 'design-comparison.html'), comparisonHtml(images));
   }
   assert.deepEqual(errors, []);
-  console.log('Browser Settings, Today, Directions, Ideas, Calendar, More and Check-in checks passed');
+  console.log('Browser Settings, Today, Directions, Ideas, Calendar, Content, More and Check-in checks passed');
 } finally {
   socket?.close();
   if (chrome.pid && chrome.exitCode === null) {
