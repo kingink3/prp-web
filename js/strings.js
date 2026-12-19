@@ -342,7 +342,7 @@ export const strings = {
     noPosts: 'Публикаций пока нет.',
     open: 'открыть ↗',
     people: 'Люди',
-    interactions: count => 'взаимодействий: ' + count,
+    interactions: (comments, total) => 'комментариев: ' + comments + ' · взаимодействий: ' + total,
     accepted: 'в контактах',
     invited: date => 'приглашён ' + date,
     inviteSent: 'Приглашение отправлено',

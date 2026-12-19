@@ -1,80 +1,484 @@
 {
-  "channels": [
-    {"id": "x-sample", "title": "X - Sample Account", "platform": "x", "status": "active",
-     "handle": "@sample", "url": "https://example.com/x", "lang": "en", "targets": {"card": 7, "reply": 14}},
-    {"id": "linkedin", "title": "LinkedIn", "platform": "linkedin", "status": "active",
-     "handle": "", "url": "", "lang": "en", "targets": {"post": 2, "comment": 15, "like": 10}},
-    {"id": "video-sample", "title": "Video - Sample Character", "platform": "tiktok", "status": "planned",
-     "handle": "", "url": "", "lang": "en", "targets": {}}
-  ],
-  "people": [
-    {"id": "pp-alex-sample", "channel": "linkedin", "name": "Alex Sample", "group": "Practitioner",
-     "role": "Compliance lead, Sample Bank", "topics": "AML rules", "url": "https://example.com/alex",
-     "replied": true, "invite_sent": null, "accepted": null},
-    {"id": "pp-blake-example", "channel": "linkedin", "name": "Blake Example", "group": "Peer",
-     "role": "Payments product manager", "topics": "Agent payments", "url": "https://example.com/blake",
-     "replied": false, "invite_sent": null, "accepted": null},
-    {"id": "pp-casey-test", "channel": "linkedin", "name": "Casey Test", "group": "Policy",
-     "role": "Policy adviser", "topics": "Regulation", "url": "", "replied": false,
-     "invite_sent": "2030-01-10", "accepted": null},
-    {"id": "pp-drew-demo", "channel": "linkedin", "name": "Drew Demo", "group": "Voice",
-     "role": "", "topics": "", "url": "", "replied": false, "invite_sent": null, "accepted": null}
-  ],
-  "items": [
-    {"id": "ci-1894500001", "channel": "linkedin", "kind": "comment", "status": "draft", "date": "2030-01-15",
-     "title": "Sample rule update", "summary": "Автор разбирает пример нового правила и сроки.",
-     "variants": ["First sample comment with one clear point.", "Second sample comment that asks a precise question?"],
-     "text": "", "target": {"person": "pp-alex-sample", "url": "https://example.com/post-1"},
-     "facts": [{"claim": "Sample date", "url": "https://example.com/source"}], "source": "agent",
-     "created": "2030-01-15T08:10", "updated": "2030-01-15T08:10"},
-    {"id": "ci-1894500002", "channel": "x-sample", "kind": "reply", "status": "draft", "date": "2030-01-15",
-     "title": "Sample outage post", "summary": "Крупный аккаунт пишет о примерном сбое.",
-     "variants": ["Sample reply that mentions example.com and stays short.", "Another sample reply."],
-     "text": "", "target": {"author": "@sample_news", "url": "https://example.com/status/1"}, "facts": [],
-     "source": "agent", "created": "2030-01-15T10:05", "updated": "2030-01-15T10:05"},
-    {"id": "ci-1894500003", "channel": "x-sample", "kind": "card", "status": "draft", "date": "2030-01-15",
-     "title": "Autopsy: Sample Product", "summary": "Карточка дня.", "variants": ["Sample card post text."],
-     "text": "", "target": {}, "facts": [], "asset": "cards/sample.png", "source": "agent",
-     "created": "2030-01-15T08:25", "updated": "2030-01-15T08:25"},
-    {"id": "ci-1894500004", "channel": "linkedin", "kind": "post", "status": "idea", "date": "2030-01-15",
-     "title": "Sample topic: agents and mandates", "summary": "Тема на выбор: свежая статья о примерах мандатов.",
-     "variants": [], "text": "", "target": {}, "facts": [], "source": "agent",
-     "created": "2030-01-15T09:00", "updated": "2030-01-15T09:00"},
-    {"id": "ci-1894400001", "channel": "linkedin", "kind": "comment", "status": "posted", "date": "2030-01-14",
-     "title": "Sample policy post", "summary": "", "variants": ["Posted sample comment."], "text": "Posted sample comment.",
-     "target": {"person": "pp-alex-sample", "url": "https://example.com/post-2"}, "source": "agent",
-     "created": "2030-01-14T08:00", "updated": "2030-01-14T12:00"},
-    {"id": "ci-1894400002", "channel": "linkedin", "kind": "like", "status": "posted", "date": "2030-01-14",
-     "title": "Sample like", "summary": "", "text": "", "note": "Draft that was only liked.",
-     "target": {"person": "pp-alex-sample"}, "source": "agent", "created": "2030-01-14T08:00", "updated": "2030-01-14T12:00"},
-    {"id": "ci-1894400003", "channel": "linkedin", "kind": "like", "status": "posted", "date": "2030-01-14",
-     "title": "Sample like 2", "text": "", "target": {"person": "pp-alex-sample"}, "source": "agent",
-     "created": "2030-01-14T08:00", "updated": "2030-01-14T12:00"},
-    {"id": "ci-1894300001", "channel": "linkedin", "kind": "like", "status": "posted", "date": "2030-01-13",
-     "title": "Sample like 3", "text": "", "target": {"person": "pp-alex-sample"}, "source": "agent",
-     "created": "2030-01-13T08:00", "updated": "2030-01-13T12:00"},
-    {"id": "ci-1894300002", "channel": "linkedin", "kind": "comment", "status": "posted", "date": "2030-01-08",
-     "title": "Older sample post", "text": "Older sample comment.", "target": {"person": "pp-alex-sample"}, "source": "agent",
-     "created": "2030-01-08T08:00", "updated": "2030-01-08T12:00"},
-    {"id": "ci-1894300003", "channel": "linkedin", "kind": "like", "status": "posted", "date": "2030-01-14",
-     "title": "Sample like 4", "text": "", "target": {"person": "pp-blake-example"}, "source": "agent",
-     "created": "2030-01-14T08:00", "updated": "2030-01-14T12:00"},
-    {"id": "ci-1894300004", "channel": "linkedin", "kind": "comment", "status": "posted", "date": "2030-01-15",
-     "title": "Sample thread", "text": "Sample comment in a thread.", "target": {"person": "pp-blake-example"},
-     "source": "agent", "created": "2030-01-15T08:00", "updated": "2030-01-15T09:00"},
-    {"id": "ci-1894300005", "channel": "linkedin", "kind": "comment", "status": "posted", "date": "2030-01-14",
-     "title": "Sample thread 2", "text": "Another sample comment.", "target": {"person": "pp-blake-example"},
-     "source": "agent", "created": "2030-01-14T08:00", "updated": "2030-01-14T09:00"},
-    {"id": "ci-1894300006", "channel": "x-sample", "kind": "card", "status": "posted", "date": "2030-01-14",
-     "title": "Autopsy: Example Gateway", "text": "Posted sample card.", "posted_url": "https://example.com/status/2",
-     "target": {}, "source": "agent", "created": "2030-01-14T08:00", "updated": "2030-01-14T09:00"},
-    {"id": "ci-1894300007", "channel": "x-sample", "kind": "reply", "status": "skipped", "date": "2030-01-14",
-     "title": "Skipped sample", "variants": ["Skipped reply."], "text": "", "target": {}, "source": "agent",
-     "created": "2030-01-14T08:00", "updated": "2030-01-14T09:00"}
-  ],
-  "requests": [
-    {"id": "cr-1894500100", "command": "comments", "channel": "linkedin", "topic": "", "status": "pending",
-     "created": "2030-01-15T09:30", "done_at": null}
-  ],
-  "summary": {"date": "2030-01-14", "text": "Sample summary: two comments got replies, posts are behind plan."}
+ "channels": [
+  {
+   "id": "x-sample",
+   "title": "X - Sample Account",
+   "platform": "x",
+   "status": "active",
+   "handle": "@sample",
+   "url": "https://example.com/x",
+   "lang": "en",
+   "targets": {
+    "card": 7,
+    "reply": 14
+   }
+  },
+  {
+   "id": "linkedin",
+   "title": "LinkedIn",
+   "platform": "linkedin",
+   "status": "active",
+   "handle": "",
+   "url": "",
+   "lang": "en",
+   "targets": {
+    "post": 2,
+    "comment": 15,
+    "like": 10
+   }
+  },
+  {
+   "id": "video-sample",
+   "title": "Video - Sample Character",
+   "platform": "tiktok",
+   "status": "planned",
+   "handle": "",
+   "url": "",
+   "lang": "en",
+   "targets": {}
+  }
+ ],
+ "people": [
+  {
+   "id": "pp-alex-sample",
+   "channel": "linkedin",
+   "name": "Alex Sample",
+   "group": "Practitioner",
+   "role": "Compliance lead, Sample Bank",
+   "topics": "AML rules",
+   "url": "https://example.com/alex",
+   "replied": true,
+   "invite_sent": null,
+   "accepted": null
+  },
+  {
+   "id": "pp-blake-example",
+   "channel": "linkedin",
+   "name": "Blake Example",
+   "group": "Peer",
+   "role": "Payments product manager",
+   "topics": "Agent payments",
+   "url": "https://example.com/blake",
+   "replied": false,
+   "invite_sent": null,
+   "accepted": null
+  },
+  {
+   "id": "pp-casey-test",
+   "channel": "linkedin",
+   "name": "Casey Test",
+   "group": "Policy",
+   "role": "Policy adviser",
+   "topics": "Regulation",
+   "url": "",
+   "replied": false,
+   "invite_sent": "2030-01-10",
+   "accepted": null
+  },
+  {
+   "id": "pp-drew-demo",
+   "channel": "linkedin",
+   "name": "Drew Demo",
+   "group": "Voice",
+   "role": "",
+   "topics": "",
+   "url": "",
+   "replied": false,
+   "invite_sent": null,
+   "accepted": null
+  }
+ ],
+ "items": [
+  {
+   "id": "ci-1894500001",
+   "channel": "linkedin",
+   "kind": "comment",
+   "status": "draft",
+   "date": "2030-01-15",
+   "title": "Sample rule update",
+   "summary": "Автор разбирает пример нового правила и сроки.",
+   "variants": [
+    "First sample comment with one clear point.",
+    "Second sample comment that asks a precise question?"
+   ],
+   "text": "",
+   "target": {
+    "person": "pp-alex-sample",
+    "url": "https://example.com/post-1"
+   },
+   "facts": [
+    {
+     "claim": "Sample date",
+     "url": "https://example.com/source"
+    }
+   ],
+   "source": "agent",
+   "created": "2030-01-15T08:10",
+   "updated": "2030-01-15T08:10"
+  },
+  {
+   "id": "ci-1894500002",
+   "channel": "x-sample",
+   "kind": "reply",
+   "status": "draft",
+   "date": "2030-01-15",
+   "title": "Sample outage post",
+   "summary": "Крупный аккаунт пишет о примерном сбое.",
+   "variants": [
+    "Sample reply that mentions example.com and stays short.",
+    "Another sample reply."
+   ],
+   "text": "",
+   "target": {
+    "author": "@sample_news",
+    "url": "https://example.com/status/1"
+   },
+   "facts": [],
+   "source": "agent",
+   "created": "2030-01-15T10:05",
+   "updated": "2030-01-15T10:05"
+  },
+  {
+   "id": "ci-1894500003",
+   "channel": "x-sample",
+   "kind": "card",
+   "status": "draft",
+   "date": "2030-01-15",
+   "title": "Autopsy: Sample Product",
+   "summary": "Карточка дня.",
+   "variants": [
+    "Sample card post text."
+   ],
+   "text": "",
+   "target": {},
+   "facts": [],
+   "asset": "cards/sample.png",
+   "source": "agent",
+   "created": "2030-01-15T08:25",
+   "updated": "2030-01-15T08:25"
+  },
+  {
+   "id": "ci-1894500004",
+   "channel": "linkedin",
+   "kind": "post",
+   "status": "idea",
+   "date": "2030-01-15",
+   "title": "Sample topic: agents and mandates",
+   "summary": "Тема на выбор: свежая статья о примерах мандатов.",
+   "variants": [],
+   "text": "",
+   "target": {},
+   "facts": [],
+   "source": "agent",
+   "created": "2030-01-15T09:00",
+   "updated": "2030-01-15T09:00"
+  },
+  {
+   "id": "ci-1894400001",
+   "channel": "linkedin",
+   "kind": "comment",
+   "status": "posted",
+   "date": "2030-01-14",
+   "title": "Sample policy post",
+   "summary": "",
+   "variants": [
+    "Posted sample comment."
+   ],
+   "text": "Posted sample comment.",
+   "target": {
+    "person": "pp-alex-sample",
+    "url": "https://example.com/post-2"
+   },
+   "source": "agent",
+   "created": "2030-01-14T08:00",
+   "updated": "2030-01-14T12:00"
+  },
+  {
+   "id": "ci-1894400002",
+   "channel": "linkedin",
+   "kind": "like",
+   "status": "posted",
+   "date": "2030-01-14",
+   "title": "Sample like",
+   "summary": "",
+   "text": "",
+   "note": "Draft that was only liked.",
+   "target": {
+    "person": "pp-alex-sample"
+   },
+   "source": "agent",
+   "created": "2030-01-14T08:00",
+   "updated": "2030-01-14T12:00"
+  },
+  {
+   "id": "ci-1894400003",
+   "channel": "linkedin",
+   "kind": "like",
+   "status": "posted",
+   "date": "2030-01-14",
+   "title": "Sample like 2",
+   "text": "",
+   "target": {
+    "person": "pp-alex-sample"
+   },
+   "source": "agent",
+   "created": "2030-01-14T08:00",
+   "updated": "2030-01-14T12:00"
+  },
+  {
+   "id": "ci-1894300001",
+   "channel": "linkedin",
+   "kind": "like",
+   "status": "posted",
+   "date": "2030-01-13",
+   "title": "Sample like 3",
+   "text": "",
+   "target": {
+    "person": "pp-alex-sample"
+   },
+   "source": "agent",
+   "created": "2030-01-13T08:00",
+   "updated": "2030-01-13T12:00"
+  },
+  {
+   "id": "ci-1894300002",
+   "channel": "linkedin",
+   "kind": "comment",
+   "status": "posted",
+   "date": "2030-01-08",
+   "title": "Older sample post",
+   "text": "Older sample comment.",
+   "target": {
+    "person": "pp-alex-sample"
+   },
+   "source": "agent",
+   "created": "2030-01-08T08:00",
+   "updated": "2030-01-08T12:00"
+  },
+  {
+   "id": "ci-1894300003",
+   "channel": "linkedin",
+   "kind": "like",
+   "status": "posted",
+   "date": "2030-01-14",
+   "title": "Sample like 4",
+   "text": "",
+   "target": {
+    "person": "pp-blake-example"
+   },
+   "source": "agent",
+   "created": "2030-01-14T08:00",
+   "updated": "2030-01-14T12:00"
+  },
+  {
+   "id": "ci-1894300004",
+   "channel": "linkedin",
+   "kind": "comment",
+   "status": "posted",
+   "date": "2030-01-15",
+   "title": "Sample thread",
+   "text": "Sample comment in a thread.",
+   "target": {
+    "person": "pp-blake-example"
+   },
+   "source": "agent",
+   "created": "2030-01-15T08:00",
+   "updated": "2030-01-15T09:00"
+  },
+  {
+   "id": "ci-1894300005",
+   "channel": "linkedin",
+   "kind": "comment",
+   "status": "posted",
+   "date": "2030-01-14",
+   "title": "Sample thread 2",
+   "text": "Another sample comment.",
+   "target": {
+    "person": "pp-blake-example"
+   },
+   "source": "agent",
+   "created": "2030-01-14T08:00",
+   "updated": "2030-01-14T09:00"
+  },
+  {
+   "id": "ci-1894300006",
+   "channel": "x-sample",
+   "kind": "card",
+   "status": "posted",
+   "date": "2030-01-14",
+   "title": "Autopsy: Example Gateway",
+   "text": "Posted sample card.",
+   "posted_url": "https://example.com/status/2",
+   "target": {},
+   "source": "agent",
+   "created": "2030-01-14T08:00",
+   "updated": "2030-01-14T09:00"
+  },
+  {
+   "id": "ci-1894300007",
+   "channel": "x-sample",
+   "kind": "reply",
+   "status": "skipped",
+   "date": "2030-01-14",
+   "title": "Skipped sample",
+   "variants": [
+    "Skipped reply."
+   ],
+   "text": "",
+   "target": {},
+   "source": "agent",
+   "created": "2030-01-14T08:00",
+   "updated": "2030-01-14T09:00"
+  },
+  {
+   "id": "ci-1894000001",
+   "channel": "linkedin",
+   "kind": "comment",
+   "status": "posted",
+   "date": "2030-01-07",
+   "title": "Older sample comment",
+   "text": "Earlier sample comment one.",
+   "target": {
+    "person": "pp-alex-sample"
+   },
+   "source": "agent",
+   "created": "2030-01-07T08:00",
+   "updated": "2030-01-07T09:00"
+  },
+  {
+   "id": "ci-1894000002",
+   "channel": "linkedin",
+   "kind": "comment",
+   "status": "posted",
+   "date": "2030-01-06",
+   "title": "Older sample comment",
+   "text": "Earlier sample comment two.",
+   "target": {
+    "person": "pp-alex-sample"
+   },
+   "source": "agent",
+   "created": "2030-01-06T08:00",
+   "updated": "2030-01-06T09:00"
+  },
+  {
+   "id": "ci-1894000003",
+   "channel": "linkedin",
+   "kind": "reply",
+   "status": "posted",
+   "date": "2030-01-06",
+   "title": "Older sample reply",
+   "text": "Earlier sample reply.",
+   "target": {
+    "person": "pp-alex-sample"
+   },
+   "source": "agent",
+   "created": "2030-01-06T08:00",
+   "updated": "2030-01-06T09:00"
+  },
+  {
+   "id": "ci-1894000004",
+   "channel": "linkedin",
+   "kind": "comment",
+   "status": "posted",
+   "date": "2030-01-07",
+   "title": "Older sample comment",
+   "text": "Earlier sample comment for Blake.",
+   "target": {
+    "person": "pp-blake-example"
+   },
+   "source": "agent",
+   "created": "2030-01-07T08:00",
+   "updated": "2030-01-07T09:00"
+  },
+  {
+   "id": "ci-1893900001",
+   "channel": "linkedin",
+   "kind": "like",
+   "status": "posted",
+   "date": "2030-01-05",
+   "title": "Older sample like",
+   "text": "",
+   "target": {
+    "person": "pp-drew-demo"
+   },
+   "source": "agent",
+   "created": "2030-01-05T08:00",
+   "updated": "2030-01-05T09:00"
+  },
+  {
+   "id": "ci-1893900002",
+   "channel": "linkedin",
+   "kind": "like",
+   "status": "posted",
+   "date": "2030-01-05",
+   "title": "Older sample like",
+   "text": "",
+   "target": {
+    "person": "pp-drew-demo"
+   },
+   "source": "agent",
+   "created": "2030-01-05T08:00",
+   "updated": "2030-01-05T09:00"
+  },
+  {
+   "id": "ci-1893900003",
+   "channel": "linkedin",
+   "kind": "like",
+   "status": "posted",
+   "date": "2030-01-05",
+   "title": "Older sample like",
+   "text": "",
+   "target": {
+    "person": "pp-drew-demo"
+   },
+   "source": "agent",
+   "created": "2030-01-05T08:00",
+   "updated": "2030-01-05T09:00"
+  },
+  {
+   "id": "ci-1893900004",
+   "channel": "linkedin",
+   "kind": "like",
+   "status": "posted",
+   "date": "2030-01-05",
+   "title": "Older sample like",
+   "text": "",
+   "target": {
+    "person": "pp-drew-demo"
+   },
+   "source": "agent",
+   "created": "2030-01-05T08:00",
+   "updated": "2030-01-05T09:00"
+  },
+  {
+   "id": "ci-1893900005",
+   "channel": "linkedin",
+   "kind": "like",
+   "status": "posted",
+   "date": "2030-01-05",
+   "title": "Older sample like",
+   "text": "",
+   "target": {
+    "person": "pp-drew-demo"
+   },
+   "source": "agent",
+   "created": "2030-01-05T08:00",
+   "updated": "2030-01-05T09:00"
+  }
+ ],
+ "requests": [
+  {
+   "id": "cr-1894500100",
+   "command": "comments",
+   "channel": "linkedin",
+   "topic": "",
+   "status": "pending",
+   "created": "2030-01-15T09:30",
+   "done_at": null
+  }
+ ],
+ "summary": {
+  "date": "2030-01-14",
+  "text": "Sample summary: two comments got replies, posts are behind plan."
+ }
 }
