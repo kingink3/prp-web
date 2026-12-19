@@ -350,7 +350,7 @@ export function createContentView(panel, { fixture, routine, onResponse }) {
     const row = el('li', undefined, 'content-person');
     const name = person.url ? external(person.name, person.url) : el('span', person.name);
     const head = el('p', undefined, 'content-meta');
-    head.append(name, el('span', ' · ' + (person.group || '') + ' · ' + s.interactions(entry.interactions) +
+    head.append(name, el('span', ' · ' + (person.group || '') + ' · ' + s.interactions(entry.comments, entry.interactions) +
       (entry.last ? ' · ' + entry.last : ''), 'work-muted'));
     if (person.accepted) head.append(' ', el('span', s.accepted, 'badge'));
     else if (person.invite_sent) head.append(' ', el('span', s.invited(person.invite_sent), 'badge'));

@@ -103,15 +103,21 @@ test('drafts, publications, people and history', () => {
   assert.deepEqual(pubs.idea.map(entry => entry.id), ['ci-1894500004']);
   assert.deepEqual(pubs.posted.map(entry => entry.id), ['ci-1894300006']);
   const people = Object.fromEntries(peopleStats(data).map(entry => [entry.person.id, entry]));
-  assert.equal(people['pp-alex-sample'].interactions, 5);
+  assert.equal(people['pp-alex-sample'].interactions, 8);
+  assert.equal(people['pp-alex-sample'].comments, 5);
   assert.equal(people['pp-alex-sample'].due, true);
   assert.equal(people['pp-alex-sample'].last, '2030-01-14');
+  assert.equal(people['pp-blake-example'].comments, 3);
   assert.equal(people['pp-blake-example'].close, true);
   assert.equal(people['pp-casey-test'].due, false);
+  // Likes are interactions, but likes alone never make an invite due or close.
+  assert.equal(people['pp-drew-demo'].interactions, 5);
+  assert.equal(people['pp-drew-demo'].comments, 0);
+  assert.deepEqual([people['pp-drew-demo'].due, people['pp-drew-demo'].close], [false, false]);
   const days = postedHistory(data);
   assert.equal(days[0].date, '2030-01-15');
   assert.deepEqual(postedHistory(data, null, 'gateway').flatMap(day => day.items.map(entry => entry.id)), ['ci-1894300006']);
-  assert.equal(postedHistory(data, null, 'blake').flatMap(day => day.items).length, 3);
+  assert.equal(postedHistory(data, null, 'blake').flatMap(day => day.items).length, 4);
 });
 
 test('localSummary', () => {

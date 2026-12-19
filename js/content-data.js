@@ -173,12 +173,13 @@ export function peopleStats(data, channel = null) {
     const interactions = done.length;
     const last = done.reduce((max, item) => item.date > max ? item.date : max, '');
     const invited = Boolean(person.invite_sent);
+    // Likes count as interactions, but only published comments and replies make an invite due.
+    const comments = done.filter(item => item.kind === 'comment' || item.kind === 'reply').length;
     return {
-      person, interactions, last,
-      comments: done.filter(item => item.kind === 'comment' || item.kind === 'reply').length,
+      person, interactions, last, comments,
       likes: done.filter(item => item.kind === 'like').length,
-      due: !invited && interactions >= INVITE_AT,
-      close: !invited && interactions >= CLOSE_AT && interactions < INVITE_AT,
+      due: !invited && comments >= INVITE_AT,
+      close: !invited && comments >= CLOSE_AT && comments < INVITE_AT,
     };
   });
   return stats.sort((a, b) => b.interactions - a.interactions || b.last.localeCompare(a.last) ||

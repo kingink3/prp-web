@@ -232,6 +232,6 @@ Client actions (one commit each, pure functions in `js/content-data.js`):
 - agent buttons fire the instant request `content: comments <channel>`, `content: post <channel> [topic]` or
   `content: summary`; without a configured routine they append a `requests` entry (duplicates of a pending request are skipped).
 Week progress counts `posted` items whose `date` is in the current ISO week (Monday to Sunday) against `targets`.
-A person's interactions = posted items with `target.person` = the person's id; «Пора звать» at ≥ 5 without `invite_sent`,
-«Близко» at 3-4. Length badges: words for LinkedIn, X weighted characters for X (URLs and auto-linked domain or file
+A person's interactions = posted items with `target.person` = the person's id (comments, replies and likes). «Пора звать»
+needs ≥ 5 posted comments or replies without `invite_sent` (likes alone are not enough); «Близко» at 3-4 comments. Length badges: words for LinkedIn, X weighted characters for X (URLs and auto-linked domain or file
 tokens count 23, CJK characters count 2).
