@@ -212,7 +212,7 @@ statuses. Missing file → empty state (the client never creates it).
 {"channels": [{"id": "linkedin", "title": "LinkedIn", "platform": "linkedin|x|instagram|tiktok|…",
                "status": "active|planned|paused", "handle": "", "url": "", "lang": "en",
                "targets": {"comment": 15, "like": 10}}],
- "people":   [{"id": "pp-<slug>", "channel": "linkedin", "name": "…", "group": "Voice|Peer|Practitioner|Policy|Brokerage",
+ "people":   [{"id": "pp-<slug>", "channel": "linkedin", "name": "…", "group": "Voice|Peer|Practitioner|Policy|Brokerage|Markets",
                "role": "", "topics": "", "url": "", "replied": false, "invite_sent": "YYYY-MM-DD|null", "accepted": "YYYY-MM-DD|null"}],
  "items":    [{"id": "ci-<unix ts>[-n]", "channel": "linkedin", "kind": "post|article|card|comment|reply|like",
                "status": "idea|draft|posted|skipped", "date": "YYYY-MM-DD", "title": "…", "summary": "…",
