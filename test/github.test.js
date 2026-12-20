@@ -112,3 +112,20 @@ test('failed reads preserve status for the Settings screen', async () => {
     await assert.rejects(client.getFile('today.json'), error => error instanceof GitHubError && error.status === status);
   }
 });
+
+test('onWrite is told about each successful write and never breaks it', async () => {
+  const written = [];
+  const client = createGitHubClient({
+    repository: 'owner/repo', token: 'test-only', onWrite: path => { written.push(path); throw new Error('ignored'); },
+    fetchImpl: async (url, { method }) => method === 'GET' ? file('{}', 'old') : Response.json({ content: { sha: 'new' } }),
+  });
+  await client.update('todo.json', () => '{"todos":[]}', 'lab: web — test');
+  await client.update('todo.json', text => text, 'lab: web — no change');
+  assert.deepEqual(written, ['todo.json']);
+  const failing = createGitHubClient({
+    repository: 'owner/repo', token: 'test-only', onWrite: path => written.push('bad ' + path),
+    fetchImpl: async (url, { method }) => method === 'GET' ? file('{}', 'old') : Response.json({ message: 'nope' }, { status: 403 }),
+  });
+  await assert.rejects(failing.putFile('todo.json', '{}', 'old', 'x'));
+  assert.deepEqual(written, ['todo.json']);
+});
