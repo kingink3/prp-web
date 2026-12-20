@@ -52,7 +52,7 @@ export function contentRequest({ command, channel, topic = '' }) {
 
 export function routinePayload(input) {
   const text = normalizeRequest(input);
-  if (text === 'extra_lesson') return text;
+  if (text === 'extra_lesson' || text === 'widget') return text;
   const [, command, value] = /^(ideas|critic|test|кодекс|codex-review|ок|content):\s*([\s\S]+)$/.exec(text) ?? [];
   if (command === 'ideas' || command === 'кодекс') return text;
   if (command === 'content') return contentPayload(value);

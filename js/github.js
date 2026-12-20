@@ -27,7 +27,7 @@ function decodeBase64(content) {
   return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes);
 }
 
-export function createGitHubClient({ repository, token, branch = 'main', fetchImpl = globalThis.fetch }) {
+export function createGitHubClient({ repository, token, branch = 'main', fetchImpl = globalThis.fetch, onWrite = null }) {
   if (!isRepository(repository) || !token || !branch) throw new TypeError('Invalid GitHub settings');
   const endpoint = `${API_ORIGIN}/repos/${repository}/contents`;
   const cache = new Map();
@@ -111,6 +111,8 @@ export function createGitHubClient({ repository, token, branch = 'main', fetchIm
       segments.pop();
     }
     cache.delete('');
+    // Tell the page that the data repository changed (it refreshes the phone widget). Never breaks the write.
+    try { onWrite?.(path); } catch { /* ignore */ }
     return result;
   }
 

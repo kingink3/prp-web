@@ -149,3 +149,9 @@ test('routine accepts only the three content commands', () => {
   assert.equal(contentRequest({ command: 'summary', channel: null }), 'content: summary');
   assert.equal(contentRequest({ command: 'comments', channel: '' }), null);
 });
+
+test('routine accepts the widget refresh command', () => {
+  assert.equal(routinePayload('widget'), 'widget');
+  assert.equal(routinePayload(' Widget '), null);
+  assert.equal(routinePayload('widget now'), null);
+});

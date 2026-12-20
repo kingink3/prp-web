@@ -11,7 +11,7 @@ import { createMoreView } from './more-view.js';
 import { createContentView } from './content-view.js';
 import { createCheckInView } from './check-in-view.js';
 import { isEvening } from './check-in-data.js';
-import { isRoutineUrl } from './routine.js';
+import { fireRoutine, isRoutineUrl } from './routine.js';
 import { createLabData } from './lab-data.js';
 import { showNotice } from './work-dom.js';
 
@@ -298,9 +298,25 @@ function refreshTokenField() {
   forgetButton.disabled = fixtureMode || (!savedToken && !tokenField.value && !activeCheck);
 }
 
+// After writes to the data repository, ask the instant request to refresh the phone widget once per burst.
+const WIDGET_DELAY_MS = 20000;
+let widgetTimer = null;
+function scheduleWidgetRefresh() {
+  if (fixtureMode || !moreView.routineReady()) return;
+  clearTimeout(widgetTimer);
+  widgetTimer = setTimeout(fireWidgetRefresh, WIDGET_DELAY_MS);
+}
+function fireWidgetRefresh() {
+  if (widgetTimer === null) return;
+  clearTimeout(widgetTimer);
+  widgetTimer = null;
+  if (moreView.routineReady()) fireRoutine(routine, 'widget').catch(() => {});
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') fireWidgetRefresh(); });
+
 function connectionFor(repository, branch, token) {
   if (connection?.repository !== repository || connection.branch !== branch || connection.token !== token) {
-    const client = createGitHubClient({ repository, branch, token });
+    const client = createGitHubClient({ repository, branch, token, onWrite: scheduleWidgetRefresh });
     const lab = createLabData(client, { namespace: JSON.stringify([repository.toLowerCase(), branch]) });
     connection = { repository, branch, token, client, lab };
   }
