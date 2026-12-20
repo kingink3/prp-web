@@ -282,3 +282,20 @@ export function splitReminders(data, now) {
   const open = data.reminders.filter(item => !item.done).sort((a, b) => a.at.localeCompare(b.at));
   return { due: open.filter(item => item.at.slice(0, 10) <= localDay), later: open.filter(item => item.at.slice(0, 10) > localDay) };
 }
+
+// Links from the phone widget: #do/<done|undo>/plan/<YYYY-MM-DD>/<item id> or #do/<done|undo>/todo/<todo id>.
+export function parseWidgetAction(hash) {
+  const match = /^#do\/(done|undo)\/(?:plan\/(\d{4}-\d{2}-\d{2})\/([\w-]{1,80})|todo\/([\w-]{1,80}))$/.exec(hash ?? '');
+  if (!match) return null;
+  const [, verb, day, planId, todoId] = match;
+  return planId
+    ? { done: verb === 'done', path: planPath, key: 'items', day, id: planId }
+    : { done: verb === 'done', path: todoPath, key: 'todos', id: todoId };
+}
+
+export function applyWidgetAction(text, action, at) {
+  if (action.path === planPath) return editPlanText(text, action.day, data => setDone(data, 'items', action.id, action.done, at));
+  const data = JSON.parse(text);
+  const next = setDone(data, 'todos', action.id, action.done, at);
+  return next === data ? text : JSON.stringify(next, null, 2) + '\n';
+}

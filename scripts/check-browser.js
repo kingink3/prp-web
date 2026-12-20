@@ -578,6 +578,15 @@ try {
   assert.equal(await evaluate("document.querySelector('.idea-plan').textContent"), 'в плане ✓');
   assert.equal(await evaluate('window.lastGitHubRequest'), undefined);
 
+  // A tick from the phone widget lands on Today with a notice.
+  await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+  await send('Page.navigate', { url: url + '?fixtures=1#do/done/plan/2030-01-15/t1' });
+  await waitFor(() => evaluate("document.querySelector('#widget-notice')?.textContent === 'Отмечено с виджета.'"));
+  assert.equal(await evaluate('location.hash'), '#today');
+  await send('Page.navigate', { url: url + '?fixtures=1#do/done/plan/2030-01-14/t2' });
+  await waitFor(() => evaluate("document.querySelector('#widget-notice')?.textContent.startsWith('Не отмечено')"));
+  assert.deepEqual(errors, []);
+
   // Content tab on fixtures: sections, actions, no overflow, screenshots at phone and desktop widths.
   const contentReady = "document.querySelector('#content-panel:not([hidden]) .content-item')";
   for (const [width, height] of [[390, 844], [1280, 900]]) {
