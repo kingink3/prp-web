@@ -208,6 +208,8 @@ async function runWidgetAction(action) {
 function showRoute() {
   const widgetAction = parseWidgetAction(location.hash);
   if (widgetAction) return void runWidgetAction(widgetAction);
+  const addTodo = location.hash === '#add/todo';
+  if (addTodo) history.replaceState(history.state, '', '#today');
   const modeChanged = updateCheckInMode();
   const { tab: requested, path, focus } = parseRoute(location.hash);
   const connected = isRepository(settings.repository ?? '') && savedToken;
@@ -273,6 +275,7 @@ function showRoute() {
     const title = route === 'morning' && evening ? strings.evening : strings[route];
     document.title = `${title} · ${strings.appName}`;
   }
+  if (addTodo && route === 'today') todayView.addTodo();
   if (path) {
     drawerReturn ??= { x: scrollX, y: scrollY };
     drawerPath = path;
