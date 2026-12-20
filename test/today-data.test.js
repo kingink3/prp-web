@@ -123,3 +123,20 @@ test('a to-do done on an earlier day is not listed', () => {
   const groups = planGroups({ date: '2030-01-15', items: [] }, list, new Map());
   assert.deepEqual(groups.tasks.map(row => row.item.id), ['b']);
 });
+
+test('widget links tick plan items and to-dos', async () => {
+  const { applyWidgetAction, parseWidgetAction } = await import('../js/today-data.js');
+  assert.deepEqual(parseWidgetAction('#do/done/plan/2030-01-15/l1'), { done: true, path: 'today.json', key: 'items', day: '2030-01-15', id: 'l1' });
+  assert.deepEqual(parseWidgetAction('#do/undo/todo/td-1'), { done: false, path: 'todo.json', key: 'todos', id: 'td-1' });
+  for (const bad of ['#do/done/plan/l1', '#do/done/todo/', '#do/finish/todo/td-1', '#do/done/todo/td-1/x', '#today']) {
+    assert.equal(parseWidgetAction(bad), null, bad);
+  }
+  const at = new Date('2030-01-15T10:30');
+  const plan = JSON.stringify({ date: '2030-01-15', items: [{ id: 'l1', done: false }] });
+  const next = JSON.parse(applyWidgetAction(plan, parseWidgetAction('#do/done/plan/2030-01-15/l1'), at));
+  assert.equal(next.items[0].done, true);
+  assert.throws(() => applyWidgetAction(plan, parseWidgetAction('#do/done/plan/2030-01-14/l1'), at), RangeError);
+  const todo = JSON.stringify({ todos: [{ id: 'td-1', done: false }] });
+  assert.equal(JSON.parse(applyWidgetAction(todo, parseWidgetAction('#do/done/todo/td-1'), at)).todos[0].done, true);
+  assert.equal(applyWidgetAction(todo, parseWidgetAction('#do/done/todo/td-9'), at), todo);
+});

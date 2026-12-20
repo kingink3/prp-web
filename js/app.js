@@ -14,6 +14,7 @@ import { isEvening } from './check-in-data.js';
 import { fireRoutine, isRoutineUrl } from './routine.js';
 import { createLabData } from './lab-data.js';
 import { showNotice } from './work-dom.js';
+import { applyWidgetAction, parseWidgetAction } from './today-data.js';
 
 const SETTINGS_KEY = 'prp.settings';
 const TOKEN_KEY = 'prp.githubToken';
@@ -182,7 +183,31 @@ function updateCheckInMode() {
   return true;
 }
 
+// A tick from the phone widget: apply it, then show Today.
+async function runWidgetAction(action) {
+  const notice = byId('widget-notice');
+  history.replaceState(history.state, '', '#today');
+  const connected = isRepository(settings.repository ?? '') && savedToken;
+  const client = fixtureClient || (connected ? connectionFor(settings.repository, settings.branch || 'main', savedToken) : null);
+  if (!client) return showRoute();
+  let message = action.done ? strings.widgetDone : strings.widgetUndone, kind = 'success';
+  try {
+    const before = await client.getFile(action.path);
+    const result = await client.update(action.path, text => applyWidgetAction(text, action, new Date()),
+      'lab: web — виджет: ' + (action.done ? 'готово ' : 'снято ') + action.id);
+    if (result.text === before.text) [message, kind] = [strings.widgetStale, 'error'];
+  } catch (error) {
+    [message, kind] = error instanceof RangeError ? [strings.widgetStale, 'error'] : [strings.widgetError, 'error'];
+  }
+  showNotice(notice, message, kind);
+  setTimeout(() => showNotice(notice, ''), 6000);
+  renderedRoute = undefined;
+  showRoute();
+}
+
 function showRoute() {
+  const widgetAction = parseWidgetAction(location.hash);
+  if (widgetAction) return void runWidgetAction(widgetAction);
   const modeChanged = updateCheckInMode();
   const { tab: requested, path, focus } = parseRoute(location.hash);
   const connected = isRepository(settings.repository ?? '') && savedToken;
