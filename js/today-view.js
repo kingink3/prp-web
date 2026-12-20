@@ -177,6 +177,7 @@ export function createTodayView(panel, { fixture, onResponse, onFirstRender }) {
   let timerRows = [];
   let focusSession;
   let focusOnLoad = false;
+  let addOnLoad = false;
   let focusTimer;
   const timers = createTimers({ persistent: !fixture, onTick: updateTimers });
   const now = () => fixture && data ? new Date(data[planPath].date + 'T10:30') : new Date();
@@ -844,6 +845,13 @@ export function createTodayView(panel, { fixture, onResponse, onFirstRender }) {
       date.textContent = '';
       return;
     }
+    if (addOnLoad) {
+      addOnLoad = false;
+      queueMicrotask(() => {
+        todoInput.scrollIntoView({ block: 'center' });
+        todoInput.focus({ preventScroll: true });
+      });
+    }
     const daily = data[planPath];
     date.textContent = dayLabel(daily.date) + (fixture ? ' · ' + s.fixture : '');
     const grouped = planGroups(daily, data[todoPath], statuses);
@@ -947,9 +955,15 @@ export function createTodayView(panel, { fixture, onResponse, onFirstRender }) {
         refresh();
       }
     },
+    // The phone widget's "+" opens Today with the to-do field ready.
+    addTodo() {
+      addOnLoad = true;
+      if (data) render();
+    },
     hide() {
       active = false;
       focusOnLoad = false;
+      addOnLoad = false;
       closeFocus({ restore: false, goBack: false });
       if (dialog.open) dialog.close();
     },

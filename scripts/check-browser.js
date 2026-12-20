@@ -585,6 +585,10 @@ try {
   assert.equal(await evaluate('location.hash'), '#today');
   await send('Page.navigate', { url: url + '?fixtures=1#do/done/plan/2030-01-14/t2' });
   await waitFor(() => evaluate("document.querySelector('#widget-notice')?.textContent.startsWith('Не отмечено')"));
+  // The widget's "+" opens Today with the to-do field focused.
+  await send('Page.navigate', { url: url + '?fixtures=1#add/todo' });
+  await waitFor(() => evaluate("document.activeElement?.closest('.todo-form') !== null && document.activeElement?.closest('.todo-form') !== undefined"));
+  assert.equal(await evaluate('location.hash'), '#today');
   assert.deepEqual(errors, []);
 
   // Content tab on fixtures: sections, actions, no overflow, screenshots at phone and desktop widths.
